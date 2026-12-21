@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>고등학생 구술 훈련 앱 무료판</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f7f5; --card:#ffffff; --ink:#17302b; --sub:#5b716b; --line:#dce7e2;
+  --teal:#0e7c6b; --teal-dark:#0a5c50; --coral:#ff6b4a; --sun:#ffc53d; --sky:#dff2ec;
+  --shadow:0 10px 30px rgba(14,80,68,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#101a17; --card:#1a2823; --ink:#eef6f2; --sub:#a9beb6; --line:#2c3f38;
+    --teal:#2bb79b; --teal-dark:#7fd8c4; --coral:#ff8566; --sun:#ffc53d; --sky:#1e3a32;
+    --shadow:0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans KR",system-ui,sans-serif;line-height:1.6;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 64px}
+h1,h2,.display{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;letter-spacing:.01em}
+a{color:var(--teal-dark);font-weight:700}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;padding:28px 0 8px}
+.badge{display:inline-block;background:var(--sun);color:#4a3200;font-weight:900;font-size:.82rem;
+  padding:4px 12px;border-radius:999px}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.18;margin:14px 0 10px}
+.hero h1 .hl{color:var(--teal);box-shadow:inset 0 -0.42em 0 var(--sky)}
+.hero p{color:var(--sub);margin:0 0 20px;font-size:1.05rem}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:none;border-radius:14px;padding:12px 22px;font-size:1rem;font-weight:900;
+  background:var(--teal);color:#fff;transition:transform .15s,background .15s}
+.btn:hover{background:var(--teal-dark);transform:translateY(-1px)}
+.btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.btn.ghost:hover{border-color:var(--teal)}
+.btn.coral{background:var(--coral)}
+.btn.small{padding:8px 16px;font-size:.92rem;border-radius:11px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.bubble-stage{position:relative;min-height:240px}
+.bubble{position:absolute;background:var(--card);border:2px solid var(--line);border-radius:20px;
+  padding:14px 18px;box-shadow:var(--shadow);font-weight:700;max-width:78%}
+.bubble::after{content:"";position:absolute;bottom:-12px;left:34px;width:20px;height:20px;
+  background:var(--card);border-right:2px solid var(--line);border-bottom:2px solid var(--line);
+  transform:rotate(45deg)}
+.bubble.b1{top:0;left:0;transform:rotate(-2deg)}
+.bubble.b2{top:86px;right:0;background:var(--teal);color:#fff;border-color:var(--teal);transform:rotate(1.5deg)}
+.bubble.b2::after{background:var(--teal);border-color:var(--teal);left:auto;right:34px}
+.bubble.b3{top:172px;left:8%;background:var(--sun);color:#4a3200;border-color:var(--sun);transform:rotate(-1deg)}
+.bubble.b3::after{background:var(--sun);border-color:var(--sun)}
+.steps-strip{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 6px}
+.steps-strip span{background:var(--sky);color:var(--teal-dark);font-weight:900;border-radius:999px;
+  padding:6px 14px;font-size:.92rem}
+.steps-strip span:not(:last-child)::after{content:" →";opacity:.55}
+
+section{margin-top:44px}
+section>h2{font-size:1.7rem;margin:0 0 6px}
+.lead{color:var(--sub);margin:0 0 18px}
+
+/* topics */
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.topic{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;
+  padding:16px;color:var(--ink);transition:border-color .15s,transform .15s}
+.topic:hover{border-color:var(--teal);transform:translateY(-2px)}
+.topic .emoji{font-size:1.7rem;display:block;margin-bottom:6px}
+.topic b{font-size:1.05rem;display:block}
+.topic small{color:var(--sub);display:block;margin-top:2px;line-height:1.45}
+.topic.picked{border-color:var(--coral);background:var(--sky)}
+
+/* training */
+.train{background:var(--card);border:2px solid var(--line);border-radius:24px;
+  padding:22px;box-shadow:var(--shadow)}
+.train-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.train-head .now{font-weight:900;color:var(--teal-dark)}
+.score{font-weight:900;background:var(--sky);border-radius:999px;padding:4px 14px;color:var(--teal-dark)}
+.progress{height:12px;background:var(--sky);border-radius:999px;overflow:hidden;margin:14px 0 20px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--sun));
+  border-radius:999px;transition:width .4s ease}
+.step-dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.step-dots span{font-size:.85rem;font-weight:700;border:2px solid var(--line);color:var(--sub);
+  border-radius:999px;padding:3px 12px}
+.step-dots span.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.step-dots span.done{background:var(--sky);border-color:var(--sky);color:var(--teal-dark)}
+.q{font-size:1.35rem;font-weight:900;line-height:1.45;margin:0 0 6px}
+.q-sub{color:var(--sub);margin:0 0 16px}
+textarea{width:100%;min-height:96px;border:2px solid var(--line);border-radius:16px;
+  background:var(--bg);color:var(--ink);font-family:inherit;font-size:1.08rem;line-height:1.6;
+  padding:14px;resize:vertical}
+textarea:focus{outline:none;border-color:var(--teal)}
+.starters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{border:2px dashed var(--teal);background:transparent;color:var(--teal-dark);
+  border-radius:999px;padding:7px 14px;font-weight:700;font-size:.92rem;min-height:40px}
+.chip:hover{background:var(--sky)}
+.hint{display:none;background:var(--sky);border-radius:14px;padding:12px 16px;margin:0 0 14px}
+.hint.show{display:block}
+.train-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.train-actions .spacer{flex:1}
+.link-btn{background:none;border:none;color:var(--sub);font-weight:700;text-decoration:underline;
+  padding:10px 6px;font-size:.95rem}
+.mic-on{background:var(--coral)!important;color:#fff!important;border-color:var(--coral)!important}
+.empty-note{color:var(--sub);text-align:center;padding:26px 10px;font-size:1.02rem}
+
+/* result */
+.result{display:none}
+.result.show{display:block}
+.speech{background:var(--sky);border-radius:18px;padding:20px;font-size:1.12rem;line-height:1.85}
+.speech .miss{color:var(--sub);font-style:normal;opacity:.75}
+.stars{font-size:1.9rem;letter-spacing:.15em;margin:6px 0}
+.feedback{margin:14px 0;padding:0;list-style:none}
+.feedback li{background:var(--bg);border:2px solid var(--line);border-radius:14px;
+  padding:12px 16px;margin-bottom:10px}
+.feedback li b{color:var(--teal-dark)}
+.timer{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--bg);
+  border:2px solid var(--line);border-radius:16px;padding:14px 18px;margin:16px 0}
+.timer .clock{font-family:"Jua",sans-serif;font-size:2.2rem;min-width:96px;text-align:center}
+.timer p{margin:0;color:var(--sub);flex:1;min-width:180px}
+.result-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.pair-card{background:var(--card);border:2px solid var(--teal);border-radius:16px;
+  padding:16px 18px;margin:0 0 16px}
+.pair-card h3{margin:0 0 4px;font-size:1.2rem}
+.pair-card>p{margin:0 0 14px;color:var(--sub)}
+.pair-qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.pair-q{border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);
+  padding:12px 14px;font-size:1rem;font-weight:700;line-height:1.45;text-align:left}
+.pair-q:hover{border-color:var(--teal)}
+.pair-q[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.pair-q[aria-pressed="true"]::before{content:"✓ "}
+.pair-blank{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:12px;
+  border:2px dashed var(--teal);border-radius:14px;background:var(--bg);padding:12px 14px;
+  font-size:1.02rem;font-weight:700;line-height:1.6}
+.pair-blank.done{border-style:solid;background:var(--teal);color:#fff}
+.pair-blank input{flex:0 1 180px;min-width:130px;border:none;border-bottom:3px solid var(--sun);
+  background:transparent;color:inherit;font-family:inherit;font-size:1.02rem;font-weight:900;
+  padding:4px 6px;text-align:center}
+.pair-blank input::placeholder{color:var(--sub);font-weight:700;font-size:.92rem}
+.pair-blank.done input::placeholder{color:rgba(255,255,255,.75)}
+.pair-blank input:focus{outline:none;border-bottom-color:var(--coral)}
+.pair-done{margin:12px 0 0;font-weight:900;color:var(--teal-dark);font-size:1.08rem}
+.pair-done[hidden]{display:none}
+
+
+/* mode tabs + teacher */
+.mode-tabs{display:flex;gap:8px;background:var(--card);border:2px solid var(--line);
+  border-radius:18px;padding:8px;margin:22px 0 4px;box-shadow:var(--shadow)}
+.mode-tabs button{flex:1;border:none;border-radius:12px;background:transparent;color:var(--sub);
+  font-size:1.05rem;font-weight:900;padding:12px 8px}
+.mode-tabs button[aria-selected="true"]{background:var(--teal);color:#fff}
+.teacher[hidden],#studentPanel[hidden]{display:none}
+.note-box{background:var(--sky);border-radius:16px;padding:16px 18px;margin:16px 0}
+.note-box b{color:var(--teal-dark)}
+.t-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0}
+.t-card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px}
+.t-card h3{margin:0 0 8px;font-size:1.15rem}
+.t-card ul,.t-card ol{margin:8px 0 0;padding-left:20px}
+.t-card li{margin-bottom:5px}
+.timeline{list-style:none;margin:16px 0;padding:0;counter-reset:tl}
+.timeline li{display:flex;gap:14px;background:var(--card);border:2px solid var(--line);
+  border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.timeline .min{flex:0 0 74px;font-weight:900;color:var(--teal-dark)}
+.timeline p{margin:2px 0 0;color:var(--sub)}
+.rubric{border:2px solid var(--line);border-radius:18px;overflow:hidden;margin:16px 0;background:var(--card)}
+.rubric-row{display:grid;grid-template-columns:120px 1fr;border-top:2px solid var(--line)}
+.rubric-row:first-child{border-top:none}
+.rubric-row .crit{background:var(--sky);color:var(--teal-dark);font-weight:900;padding:14px}
+.rubric-row .desc{padding:14px;line-height:1.7}
+.rubric-row .desc b{color:var(--coral)}
+details.subject{background:var(--card);border:2px solid var(--line);border-radius:16px;
+  margin-bottom:10px;overflow:hidden}
+details.subject summary{cursor:pointer;font-weight:900;font-size:1.08rem;padding:16px 18px;list-style:none}
+details.subject summary::-webkit-details-marker{display:none}
+details.subject summary::after{content:"＋";float:right;color:var(--teal)}
+details.subject[open] summary::after{content:"－"}
+details.subject .body{padding:0 18px 16px}
+details.subject ul{margin:8px 0;padding-left:20px}
+details.subject .top{color:var(--teal-dark);font-weight:700}
+.score-chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.score-chips span{background:var(--sky);color:var(--teal-dark);font-weight:900;
+  border-radius:999px;padding:3px 11px;font-size:.88rem}
+.example q{display:block;background:var(--bg);border-radius:12px;padding:12px 14px;line-height:1.75}
+pre.tpl{white-space:pre-wrap;word-break:keep-all;background:var(--bg);border:2px solid var(--line);
+  border-radius:14px;padding:14px 16px;font-family:inherit;line-height:1.7;margin:10px 0}
+.submit-box{background:var(--card);border:2px solid var(--teal);border-radius:18px;padding:18px;margin-top:18px}
+.submit-box h3{margin:0 0 6px}
+.id-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.id-row label{font-weight:900;font-size:.92rem}
+.id-row input{width:100%;margin-top:5px;border:2px solid var(--line);border-radius:12px;
+  background:var(--bg);color:var(--ink);font-family:inherit;font-size:1rem;padding:11px 12px}
+.id-row input:focus{outline:none;border-color:var(--teal)}
+@media (max-width:720px){
+  .rubric-row{grid-template-columns:1fr}
+  .rubric-row .crit{padding:10px 14px}
+  .timeline li{flex-direction:column;gap:2px}
+  .id-row{grid-template-columns:1fr}
+  .mode-tabs button{font-size:.98rem}
+}
+
+/* book */
+.book{display:grid;grid-template-columns:240px 1fr;gap:28px;background:var(--card);
+  border:2px solid var(--line);border-radius:24px;padding:26px;box-shadow:var(--shadow)}
+.cover{background:linear-gradient(160deg,#0e7c6b,#0a4f43);color:#fff;border-radius:6px 16px 16px 6px;
+  padding:26px 22px;min-height:320px;display:flex;flex-direction:column;
+  box-shadow:inset 6px 0 0 rgba(0,0,0,.22),var(--shadow)}
+.cover .kicker{font-size:.8rem;font-weight:700;opacity:.85}
+.cover h3{font-family:"Jua",sans-serif;font-weight:400;font-size:2rem;line-height:1.3;margin:14px 0 10px}
+.cover .sub{opacity:.9;font-size:.92rem;line-height:1.55}
+.cover .foot{margin-top:auto;font-weight:900}
+.cover .foot small{display:block;font-weight:500;opacity:.85}
+.book h2{margin:0 0 8px;font-size:1.8rem}
+.book .meta{color:var(--sub);font-weight:700;margin:0 0 14px}
+.book ul{margin:0 0 16px;padding-left:20px}
+.book li{margin-bottom:6px}
+.author{background:var(--sky);border-radius:14px;padding:14px 18px;margin-top:16px}
+.author b{color:var(--teal-dark)}
+.price{display:inline-block;background:var(--sun);color:#4a3200;font-weight:900;
+  border-radius:999px;padding:4px 14px;margin-right:8px}
+footer{margin-top:52px;color:var(--sub);font-size:.92rem;text-align:center;line-height:1.7}
+
+@media (max-width:720px){
+  .hero{grid-template-columns:1fr}
+  .bubble-stage{min-height:230px}
+  .book{grid-template-columns:1fr}
+  .cover{min-height:260px;max-width:280px}
+  .train{padding:18px 16px}
+  .train-actions .btn{flex:1 1 130px}
+  .train-actions .link-btn{flex:1 1 130px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div>
+      <span class="badge">무료판 · 학생 연습 + 선생님 안내 · 로그인 없이 바로 시작</span>
+      <h1>생각은 있는데<br>말이 안 나올 때,<br><span class="hl">한 문장부터</span> 시작해요</h1>
+      <p>고등학생을 위한 구술 훈련 앱이에요. 쉬운 주제를 골라 질문 → 주장 → 근거 → 반론 → 표현,
+      다섯 단계로 한 문장씩 쌓으면 1분 말하기가 완성돼요.
+      선생님은 안내 탭에서 교과별 루브릭과 수업 운영법을 바로 쓸 수 있어요.</p>
+      <div class="hero-cta">
+        <button class="btn coral" id="randomBtn" type="button">🎲 아무 주제나 시작하기</button>
+        <button class="btn ghost" id="teacherHeroBtn" type="button">🍎 선생님 안내 보기</button>
+        <a href="#book" style="align-self:center;padding:10px 4px">📖 책 소개 보기</a>
+      </div>
+      <div class="steps-strip" aria-label="훈련 5단계">
+        <span>1 질문</span><span>2 주장</span><span>3 근거</span><span>4 반론</span><span>5 표현</span>
+      </div>
+    </div>
+    <div class="bubble-stage" aria-hidden="true">
+      <div class="bubble b1">왜 숙제는 꼭 해야 할까요? 🤔</div>
+      <div class="bubble b2">내 생각에는 양보다 방식이 중요해요.</div>
+      <div class="bubble b3">그래서 저는 이렇게 말하고 싶어요! 🎤</div>
+    </div>
+  </header>
+
+
+  <nav class="mode-tabs" role="tablist" aria-label="학생 연습과 선생님 안내">
+    <button type="button" role="tab" id="tabStudent" aria-selected="true" aria-controls="studentPanel">🎤 학생 연습</button>
+    <button type="button" role="tab" id="tabTeacher" aria-selected="false" aria-controls="teacherPanel">🍎 선생님 안내</button>
+  </nav>
+
+  <div id="studentPanel" role="tabpanel" aria-labelledby="tabStudent">
+  <section id="pick">
+    <h2>오늘은 어떤 주제로 말해 볼까요?</h2>
+    <p class="lead">정답은 없어요. 끌리는 주제 하나만 골라 보세요.</p>
+    <div class="topics" id="topics"></div>
+  </section>
+
+  <section id="trainSection">
+    <h2>한 문장씩 쌓는 훈련</h2>
+    <p class="lead">막히면 문장 시작 도우미를 눌러 보고, 그래도 어려우면 건너뛰어도 돼요.</p>
+    <div class="train" id="trainCard">
+      <p class="empty-note" id="emptyNote">위에서 주제를 고르면 여기서 훈련이 시작돼요 👆</p>
+      <div id="trainBody" hidden>
+        <div class="train-head">
+          <span class="now" id="nowTopic"></span>
+          <span class="score" id="scoreBox">⭐ 0점</span>
+        </div>
+        <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+        <div class="step-dots" id="stepDots"></div>
+        <p class="q" id="stepQ"></p>
+        <p class="q-sub" id="stepSub"></p>
+        <label for="answer" style="font-weight:900;display:block;margin-bottom:8px">내 문장</label>
+        <textarea id="answer" placeholder="여기에 한 문장만 써 보세요. 짧아도 괜찮아요."></textarea>
+        <div class="starters" id="starters"></div>
+        <p class="hint" id="hintBox"></p>
+        <div class="train-actions">
+          <button class="btn ghost small" id="hintBtn" type="button">💡 힌트 보기</button>
+          <button class="btn ghost small" id="micBtn" type="button" hidden>🎙️ 말로 입력</button>
+          <span class="spacer"></span>
+          <button class="link-btn" id="skipBtn" type="button">이 단계 건너뛰기</button>
+          <button class="btn" id="nextBtn" type="button">다음 단계 →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="result" id="resultSection">
+    <h2>내 1분 말하기 완성! 🎉</h2>
+    <div class="stars" id="stars" aria-label="별점"></div>
+    <div class="speech" id="speechBox"></div>
+
+    <div class="timer">
+      <div class="clock" id="clock">1:00</div>
+      <p>타이머를 켜고 위 문장을 소리 내어 읽어 보세요. 다 읽고도 시간이 남으면, 근거를 한 문장 더 붙여 보세요.</p>
+      <button class="btn small" id="timerBtn" type="button">▶ 1분 타이머 시작</button>
+    </div>
+
+    <div class="pair-card" id="pairCard">
+      <h3>짝 질문 카드</h3>
+      <p>듣는 친구가 하나를 골라 그대로 물어보세요. 질문을 새로 만들지 않아도 돼요.</p>
+      <div class="pair-qs">
+        <button class="pair-q" type="button" aria-pressed="false">왜 그렇게 생각했어?</button>
+        <button class="pair-q" type="button" aria-pressed="false">다른 방법은 없을까?</button>
+        <button class="pair-q" type="button" aria-pressed="false">어디가 제일 말하기 어려웠어?</button>
+      </div>
+      <div class="pair-blank" id="pairBlank">
+        <span aria-hidden="true">“</span><input id="pairWord" type="text" maxlength="20"
+          placeholder="친구가 한 말에서 단어 하나" aria-label="친구가 한 말에서 단어 하나 적기"
+          autocomplete="off"><span>라고 했는데, 그건 어떻게 알아?”</span>
+      </div>
+      <p class="pair-done" id="pairDone" role="status" hidden></p>
+    </div>
+
+    <button class="btn ghost small" id="feedbackBtn" type="button">🔍 자세히 피드백 보기</button>
+    <ul class="feedback" id="feedbackList" hidden></ul>
+
+    <div class="result-actions">
+      <button class="btn" id="listenBtn" type="button">🔊 내 문장 들어보기</button>
+      <button class="btn ghost" id="copyBtn" type="button">📋 문장 복사하기</button>
+      <button class="btn coral" id="againBtn" type="button">🎲 다른 주제로 또 하기</button>
+    </div>
+    <p id="copyMsg" role="status" style="color:var(--teal-dark);font-weight:700"></p>
+    <div class="submit-box">
+      <h3>🍎 선생님께 제출하기</h3>
+      <p style="color:var(--sub);margin:0">제출용으로 복사하면 주제와 다섯 단계 문장이 양식대로 정리돼요.
+      복사한 내용을 선생님이 안내한 곳(학교 LMS, 과제방, 종이 양식 등)에 붙여넣어 제출하세요.
+      이 앱은 답변을 서버로 보내거나 저장하지 않아요.</p>
+      <div class="id-row">
+        <label>반·번호 (선택)<input id="stuClass" type="text" placeholder="예: 2반 15번" autocomplete="off"></label>
+        <label>이름 (선택)<input id="stuName" type="text" placeholder="선생님이 요구할 때만 적어요" autocomplete="off"></label>
+      </div>
+      <div class="result-actions" style="margin-top:0">
+        <button class="btn coral" id="submitCopyBtn" type="button">📋 제출용 양식으로 복사하기</button>
+        <button class="btn ghost" id="downloadBtn" type="button">⬇️ 제출 파일(.txt) 받기</button>
+      </div>
+      <p id="submitMsg" role="status" style="color:var(--teal-dark);font-weight:700;margin-bottom:0"></p>
+    </div>
+  </section>
+  </div><!-- /studentPanel -->
+
+
+  <section id="teacherPanel" class="teacher" role="tabpanel" aria-labelledby="tabTeacher" hidden>
+    <h2>🍎 선생님 안내 — 수업에서 바로 쓰는 구술평가</h2>
+    <p class="lead">책 『말로 생각하는 학생』의 5단계(질문 → 주장 → 근거 → 반론 → 표현)를 그대로 수업에 옮긴 안내예요.
+    학생 답변은 앱 서버에 모이지 않아요. 학생이 완성 문장을 <b>복사해서 선생님이 지정한 곳에 제출</b>하는 방식이라,
+    개인정보 수집 없이 동시 제출 수행평가까지 운영할 수 있어요.</p>
+
+    <div class="note-box">
+      <b>운영 원칙 세 가지</b><br>
+      ① 전원이 같은 시간에, 같은 조건으로 시작하고 제출해요(동시 제출). &nbsp;
+      ② 채점은 말솜씨가 아니라 생각의 구조(질문·주장·근거·반론·표현)를 봐요. &nbsp;
+      ③ 제출은 복사 붙여넣기로, 앱에는 이름·답변이 저장되지 않아요.
+    </div>
+
+    <h2 style="margin-top:36px">1. 50분 수업 운영법</h2>
+    <p class="lead">처음 한 차시는 연습으로, 두 번째 차시부터 수행평가로 쓰면 학생 부담이 확 줄어요.</p>
+    <ol class="timeline">
+      <li><span class="min">0–5분</span><div><b>도입 — 오늘의 주제 공개</b>
+        <p>주제와 채점 기준(5단계 루브릭)을 먼저 보여 주세요. 기준을 아는 학생이 더 잘 말해요.</p></div></li>
+      <li><span class="min">5–12분</span><div><b>질문·주장 만들기</b>
+        <p>앱에서 주제를 고르고 1·2단계를 각자 한 문장씩 써요. 문장 시작 도우미 사용을 허용하세요.</p></div></li>
+      <li><span class="min">12–22분</span><div><b>근거·반론 붙이기</b>
+        <p>3·4단계를 완성해요. 교과 자료(본문, 그래프, 사료)를 근거로 쓰도록 안내하세요.</p></div></li>
+      <li><span class="min">22–32분</span><div><b>짝 연습 — 듣고 질문 하나 고르기</b>
+        <p>짝에게 1분 타이머로 읽어 주세요. 듣는 학생은 질문을 새로 만들지 않고, 완성 화면의 '짝 질문 카드'에서 하나를 골라 그대로 물어요. 기기가 없으면 칠판에 질문 세 개를 적어 주세요.</p></div></li>
+      <li><span class="min">32–42분</span><div><b>다듬어 동시 제출</b>
+        <p>표현 단계까지 완성한 뒤 제출용 양식으로 복사해 지정한 과제방에 전원이 같은 시간에 제출해요.</p></div></li>
+      <li><span class="min">42–50분</span><div><b>피드백 — 잘된 문장 나누기</b>
+        <p>익명으로 좋은 근거·반론 문장 2~3개를 골라 함께 읽어요. 다음 차시의 기준이 돼요.</p></div></li>
+    </ol>
+    <div class="t-grid">
+      <div class="t-card"><h3>주제 공개, 이렇게 고르세요</h3><ul>
+        <li><b>사전 공개</b> — 준비형 수행평가. 깊이 있는 근거를 볼 때 좋아요.</li>
+        <li><b>당일 공개</b> — 즉흥 사고력을 볼 때. 쉬운 주제 + 문장 도우미 허용이 전제예요.</li>
+        <li><b>선택형 공개</b> — 주제 3개 중 1개 선택. 흥미와 공정성을 함께 잡아요.</li></ul></div>
+      <div class="t-card"><h3>기기·녹음이 어려울 때</h3><ul>
+        <li>기기가 없으면 같은 5단계 종이 양식으로 받아요(아래 제출 양식 복사해 인쇄).</li>
+        <li>녹음 평가는 사전 동의 안내 후 진행하고, 파일은 학교 지침대로 보관·삭제하세요.</li>
+        <li>말하기가 어려운 학생은 쓴 문장 제출 + 짧은 질의응답으로 대체할 수 있어요.</li></ul></div>
+    </div>
+
+    <h2 style="margin-top:36px">2. 동시 제출 운영 안내</h2>
+    <p class="lead">교사 혼자 많은 학생을 한 명씩 듣는 부담을 줄이는 핵심이 동시 제출이에요.</p>
+    <div class="t-grid">
+      <div class="t-card"><h3>제출 전 (선생님 준비)</h3><ol>
+        <li>제출처를 정해요 — 학교 LMS·과제방, 학교가 승인한 폼, 또는 종이 양식.</li>
+        <li>제출 시간 창을 공지해요. 예: "오늘 3교시 32분~42분 사이 제출".</li>
+        <li>반·번호 표기 규칙을 정해요. 앱에는 적지 않아도 되고, 제출처 양식을 따르면 돼요.</li></ol></div>
+      <div class="t-card"><h3>제출 중 (학생)</h3><ol>
+        <li>앱에서 5단계를 완성하고 1분 타이머로 소리 내어 읽어 봐요.</li>
+        <li>"제출용 양식으로 복사하기"를 눌러 주제·단계별 문장을 복사해요.</li>
+        <li>지정된 제출처에 붙여넣고, 제출 시각이 시간 창 안인지 확인해요.</li></ol></div>
+      <div class="t-card"><h3>제출 후 (채점·확인)</h3><ul>
+        <li>제출처의 제출 시각으로 동시 제출 여부를 확인해요.</li>
+        <li>결석·기기 문제 학생은 같은 양식으로 추가 제출 기회를 줘요.</li>
+        <li>의심되는 답안은 1분 구두 확인 질문 하나로 본인 생각을 검증해요.</li></ul></div>
+    </div>
+
+    <h2 style="margin-top:36px">3. 공통 루브릭 (20점)</h2>
+    <p class="lead">다섯 단계 각 4점. 교과가 달라도 뼈대는 같고, 아래 교과별 포인트만 바꿔 쓰세요.</p>
+    <div class="rubric">
+      <div class="rubric-row"><div class="crit">1 질문<br>4점</div><div class="desc">
+        <b>4</b> 주제의 핵심을 찌르는 자기 질문이다 · <b>3</b> 주제와 관련된 질문이다 ·
+        <b>2</b> 질문 형태이나 주제와 거리가 있다 · <b>1</b> 질문이 없거나 주제 반복이다</div></div>
+      <div class="rubric-row"><div class="crit">2 주장<br>4점</div><div class="desc">
+        <b>4</b> 입장이 한 문장으로 분명하다 · <b>3</b> 입장이 드러나나 다소 흐리다 ·
+        <b>2</b> 양쪽을 오가며 결론이 없다 · <b>1</b> 주장이 없다</div></div>
+      <div class="rubric-row"><div class="crit">3 근거<br>4점</div><div class="desc">
+        <b>4</b> 교과 자료·경험·수치 등 구체적 근거가 주장을 받친다 · <b>3</b> 근거가 있으나 일반적이다 ·
+        <b>2</b> 근거가 주장과 연결되지 않는다 · <b>1</b> 근거가 없다</div></div>
+      <div class="rubric-row"><div class="crit">4 반론<br>4점</div><div class="desc">
+        <b>4</b> 반대 의견을 인정하고 근거로 답한다 · <b>3</b> 반대 의견을 언급한다 ·
+        <b>2</b> 반론을 왜곡하거나 무시한다 · <b>1</b> 반론이 없다</div></div>
+      <div class="rubric-row"><div class="crit">5 표현<br>4점</div><div class="desc">
+        <b>4</b> 처음 질문에 답하며 또렷하게 마무리하고 1분 안에 전달된다 ·
+        <b>3</b> 마무리가 있으나 다소 길거나 흐리다 · <b>2</b> 나열로 끝나 결론이 약하다 ·
+        <b>1</b> 마무리가 없다</div></div>
+    </div>
+    <p style="color:var(--sub)">채점 팁: 단계마다 4→1 순으로 훑으면 한 명당 1분 안팎이면 충분해요.
+    피드백은 코드로 짧게 — <b>Q</b> 질문을 더 뾰족하게, <b>E</b> 근거를 구체적으로, <b>R</b> 반론에 답하기,
+    <b>P</b> 마무리 한 문장 — 처럼 표시하면 학생이 다음 차시에 바로 고칠 수 있어요.</p>
+
+    <h2 style="margin-top:36px">4. 9개 교과 수행평가 루브릭</h2>
+    <p class="lead">공통 루브릭에 교과별 채점 포인트를 얹어 쓰세요. 주제는 예시이니 수업 내용으로 바꾸면 돼요.</p>
+
+    <details class="subject"><summary>📖 국어 — 작품 해석 주장하기</summary><div class="body">
+      <p class="top">핵심 질문 예시: “이 작품의 주인공은 성장했다고 볼 수 있을까요?”</p>
+      <b>채점 포인트</b><ul><li>근거는 본문 표현·장면을 인용했는가</li><li>다른 해석(반론)을 인정하고 답했는가</li><li>해석이 작품 전체 주제와 연결되는가</li></ul>
+      <p style="margin:0;color:var(--sub)">상: 인용 근거 2개 이상 + 다른 해석에 답하며 자기 해석을 지킨다. (공통 루브릭 20점 적용)</p>
+    </div></details>
+    <details class="subject"><summary>➗ 수학 — 풀이 전략 설명하기</summary><div class="body">
+      <p class="top">핵심 질문 예시: “이 문제는 왜 이 방법으로 푸는 게 가장 효율적일까요?”</p>
+      <b>채점 포인트</b><ul><li>전략 선택 이유를 개념·정리로 설명했는가</li><li>반례·예외 조건을 점검했는가</li><li>풀이 과정을 순서대로 말할 수 있는가</li></ul>
+      <p style="margin:0;color:var(--sub)">상: 다른 풀이와 비교해 효율·정확성을 근거로 든다. (공통 루브릭 20점 적용)</p>
+    </div></details>
+    <details class="subject"><summary>🌐 영어 — 의견 말하기 (Opinion Speaking)</summary><div class="body">
+      <p class="top">핵심 질문 예시: “Should students choose their own school lunch menu?”</p>
+      <b>채점 포인트</b><ul><li>주장–근거–예시 구조가 영어 문장으로 이어지는가</li><li>연결 표현(because, for example, however)을 썼는가</li><li>정확성보다 의사소통이 되는가를 우선 본다</li></ul>
+      <p style="margin:0;color:var(--sub)">상: 반론을 however로 받아 답하고 결론 문장으로 닫는다. (공통 루브릭 20점 적용)</p>
+    </div></details>
+    <details class="subject"><summary>🏙️ 사회 — 쟁점 토론 주장하기</summary><div class="body">
+      <p class="top">핵심 질문 예시: “우리 지역의 개발과 환경 보전, 무엇이 우선일까요?”</p>
+      <b>채점 포인트</b><ul><li>자료·통계를 근거로 썼는가</li><li>이해관계자별 입장을 구분했는가</li><li>반론에 대안까지 제시했는가</li></ul>
+      <p style="margin:0;color:var(--sub)">상: 수치 근거 + 상대 입장 인정 + 현실적 대안을 함께 제시한다. (공통 루브릭 20점 적용)</p>
+    </div></details>
+    <details class="subject"><summary>🔬 과학 — 실험 결과 해석하기</summary><div class="body">
+      <p class="top">핵심 질문 예시: “우리 실험 결과는 가설을 지지한다고 볼 수 있을까요?”</p>
+      <b>채점 포인트</b><ul><li>데이터를 수치로 인용해 근거를 댔는가</li><li>오차·변인 통제를 반론으로 다뤘는가</li><li>결론이 데이터 범위를 넘지 않는가</li></ul>
+      <p style="margin:0;color:var(--sub)">상: 데이터 인용 + 오차 가능성 검토 + 후속 실험 제안까지 말한다. (공통 루브릭 20점 적용)</p>
+    </div></details>
+    <details class="subject"><summary>🏯 한국사 — 사료 해석 주장하기</summary><div class="body">
+      <p class="top">핵심 질문 예시: “이 사료만으로 당시 상황을 단정할 수 있을까요?”</p>
+      <b>채점 포인트</b><ul><li>사료의 출처·시대 맥락을 짚었는가</li><li>다른 사료·관점과 비교했는가</li><li>추론과 사실을 구분해 말했는가</li></ul>
+      <p style="margin:0;color:var(--sub)">상: 사료 비판(작성자·목적)을 근거로 해석의 한계를 설명한다. (공통 루브릭 20점 적용)</p>
+    </div></details>
+    <details class="subject"><summary>💻 정보 — AI·알고리즘 판단하기</summary><div class="body">
+      <p class="top">핵심 질문 예시: “AI 추천 알고리즘은 우리 선택을 넓힐까요, 좁힐까요?”</p>
+      <b>채점 포인트</b><ul><li>작동 원리를 자기 말로 설명했는가</li><li>사례를 근거로 들었는가</li><li>부작용(반론)과 해결 방안을 함께 말했는가</li></ul>
+      <p style="margin:0;color:var(--sub)">상: 원리 설명 + 사례 + 윤리적 반론에 대한 대안을 제시한다. (공통 루브릭 20점 적용)</p>
+    </div></details>
+    <details class="subject"><summary>🎨 예술 (음악·미술) — 작품 감상·창작 의도 말하기</summary><div class="body">
+      <p class="top">핵심 질문 예시: “이 작품은 왜 감상자에게 이런 감정을 줄까요?”</p>
+      <b>채점 포인트</b><ul><li>색·선·리듬 등 작품 요소를 근거로 짚었는가</li><li>다른 감상 관점을 인정했는가</li><li>자기 감상을 한 문장으로 정리했는가</li></ul>
+      <p style="margin:0;color:var(--sub)">상: 요소 분석이 감상 결론과 연결되고 다른 해석에도 답한다. (공통 루브릭 20점 적용)</p>
+    </div></details>
+    <details class="subject"><summary>🏃 체육 — 경기 전략·건강 계획 말하기</summary><div class="body">
+      <p class="top">핵심 질문 예시: “우리 팀 전략에서 가장 먼저 바꿔야 할 것은 무엇일까요?”</p>
+      <b>채점 포인트</b><ul><li>전략의 근거를 경기 상황·기록으로 댔는가</li><li>상대 전술(반론)에 대한 대응이 있는가</li><li>안전·체력 조건을 고려했는가</li></ul>
+      <p style="margin:0;color:var(--sub)">상: 기록 근거 + 상대 대응책 + 실행 순서를 구체적으로 말한다. (공통 루브릭 20점 적용)</p>
+    </div></details>
+    <h2 style="margin-top:36px">5. 채점 예시 — 같은 주제, 세 수준</h2>
+    <p class="lead">주제: "수업 시간에 스마트폰을 자유롭게 써도 될까요?" 채점 전에 이 세 답안으로 눈높이를 맞추면 학급 간 편차가 줄어요.</p>
+    <div class="t-grid">
+      <div class="t-card example"><h3>상 · 18점</h3>
+        <q>왜 스마트폰을 무조건 금지해야 할까요? 나는 수업 목적일 때만 허용해야 한다고 생각한다.
+        예를 들어 과학 시간에 실험 영상을 바로 찾아보면 이해가 빨라진다.
+        물론 딴짓 걱정이 있지만, 사용 시간을 정하면 막을 수 있다.
+        결국 중요한 것은 금지가 아니라 사용 규칙이다.</q>
+        <div class="score-chips"><span>질문 4</span><span>주장 4</span><span>근거 3</span><span>반론 3</span><span>표현 4</span></div>
+        <p style="color:var(--sub);margin:0">피드백: 구조 완성. 근거에 실제 수업 사례나 수치를 붙이면 만점.</p></div>
+      <div class="t-card example"><h3>중 · 13점</h3>
+        <q>스마트폰을 써도 될까요? 나는 써도 된다고 생각한다. 왜냐하면 모르는 것을 바로 찾을 수 있기 때문이다.
+        그래서 스마트폰은 필요하다고 말하고 싶다.</q>
+        <div class="score-chips"><span>질문 3</span><span>주장 3</span><span>근거 3</span><span>반론 1</span><span>표현 3</span></div>
+        <p style="color:var(--sub);margin:0">피드백: <b>R</b> — "물론 ~이지만"으로 딴짓 걱정에 답해 보자.</p></div>
+      <div class="t-card example"><h3>하 · 8점</h3>
+        <q>스마트폰은 재미있다. 게임도 하고 영상도 본다. 나는 스마트폰이 좋다.</q>
+        <div class="score-chips"><span>질문 1</span><span>주장 2</span><span>근거 2</span><span>반론 1</span><span>표현 2</span></div>
+        <p style="color:var(--sub);margin:0">피드백: <b>Q·E</b> — 질문 한 문장과 "왜냐하면" 근거부터 다시 써 보자.</p></div>
+    </div>
+
+    <h2 style="margin-top:36px">6. 바로 복사해 쓰는 양식</h2>
+    <div class="t-card" style="margin-bottom:14px">
+      <h3>학생 제출 양식 (종이·과제방 공지용)</h3>
+      <pre class="tpl" id="tplSubmit">[구술 수행평가 제출]
+반·번호:            이름:
+주제:
+1 질문:
+2 주장:
+3 근거:
+4 반론:
+5 표현:
+완성 문장(1분 말하기):</pre>
+      <button class="btn ghost small" type="button" data-copy="tplSubmit">📋 제출 양식 복사하기</button>
+    </div>
+    <div class="t-card" style="margin-bottom:14px">
+      <h3>녹음 동의 안내문 (수업 공지용)</h3>
+      <pre class="tpl" id="tplConsent">[구술평가 녹음 안내]
+말하기 수행평가의 채점과 피드백을 위해 학생의 발표를 녹음할 수 있습니다.
+녹음 파일은 채점 목적으로만 사용하고, 채점이 끝나면 학교 지침에 따라 삭제합니다.
+녹음을 원하지 않으면 선생님께 알려 주세요. 대면 평가로 대체할 수 있습니다.</pre>
+      <button class="btn ghost small" type="button" data-copy="tplConsent">📋 안내문 복사하기</button>
+    </div>
+    <p id="tplMsg" role="status" style="color:var(--teal-dark);font-weight:700"></p>
+
+    <div class="note-box">
+      <b>개인정보, 이렇게 지켜요</b><br>
+      이 앱은 가입·로그인이 없고 학생 답변과 이름을 서버로 보내거나 저장하지 않아요.
+      제출은 학생이 복사해 학교가 정한 제출처에 붙여넣는 방식이라, 개인정보 관리는 학교의 기존
+      과제 제출 절차를 그대로 따릅니다. 자세한 원리와 수업 사례는 책 『말로 생각하는 학생』에 담겨 있어요.
+    </div>
+    <button class="btn" id="backStudentBtn" type="button">🎤 학생 연습으로 돌아가기</button>
+  </section>
+
+  <section id="book">
+    <h2>이 앱과 함께 읽는 책</h2>
+    <p class="lead">앱으로 연습하고, 책으로 원리와 수업 활용법까지 익혀 보세요.</p>
+    <div class="book">
+      <div class="cover" aria-label="책 표지: 말로 생각하는 학생">
+        <span class="kicker">AI 시대, 구술 교육의 시작</span>
+        <h3>말로<br>생각하는<br>학생</h3>
+        <p class="sub">질문하고, 주장하고, 근거를 대고,<br>반론에 답하며 표현하는 힘</p>
+        <div class="foot">서지연 지음<small>유페이퍼</small></div>
+      </div>
+      <div>
+        <h2>『말로 생각하는 학생』</h2>
+        <p class="meta">서지연 지음 · 유페이퍼 · 전자책</p>
+        <p>문제풀이 시험의 의미가 흔들리는 AI 시대, 학생에게 정말 필요한 힘은 스스로 질문을 만들고
+        자기 생각을 말로 표현하는 능력이에요. 이 책은 해외 구술시험의 부활과 이론적 근거부터
+        한국 교실의 사례까지 정리하고, 교사 혼자 많은 학생의 구술평가를 감당하기 어려운 현실에서
+        쓸 수 있는 실전 자료를 담았어요.</p>
+        <ul>
+          <li>질문 → 주장 → 근거 → 반론 → 표현, 5단계 구술 훈련법</li>
+          <li>바로 쓰는 구술평가 루브릭과 채점 연습 사례 — 이 앱의 선생님 안내 탭에서도 볼 수 있어요</li>
+          <li>수업안, 주제 공개 방식, 녹음 동의 안내까지 담은 실전 자료</li>
+          <li>이 무료 앱을 수업(동시 제출·복사 제출)과 자기주도 학습에 활용하는 방법</li>
+        </ul>
+        <p><span class="price">정가 9,900원</span>
+        <span style="color:var(--sub);font-weight:700">유페이퍼 출간 준비 중이에요. 출간되면 이곳에서 바로 연결할게요.</span></p>
+        <div class="author">
+          <b>저자 소개</b><br>
+          서지연 — 현 경기도 진로전담교사. 경기도 지역 대입리더교사단에서 활동하고 있다.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    고등학생 구술 훈련 앱 무료판 · 『말로 생각하는 학생』(서지연 지음)과 함께 쓰면 더 좋아요.<br>
+    학생 연습과 선생님 안내를 함께 담은 무료판이에요. 쓴 문장은 이 화면 안에서만 쓰이고 어디에도 저장되지 않아요.
+  </footer>
+</div>
+
+<script>
+var TOPICS = [
+  {e:"🍱", t:"학교 급식", d:"급식 메뉴, 학생이 정하면 어떨까?", q:"학교 급식 메뉴를 학생들이 직접 정해야 할까요?",
+   hint:"좋아하는 메뉴가 자주 나오면 좋은 점과, 영양 균형이 무너질 수 있는 점을 함께 생각해 보세요."},
+  {e:"📱", t:"스마트폰", d:"수업 중 스마트폰, 어디까지 허용할까?", q:"수업 시간에 스마트폰을 자유롭게 써도 될까요?",
+   hint:"검색과 번역에 도움이 되는 경우와, 집중이 흐트러지는 경우를 나눠 생각해 보세요."},
+  {e:"📚", t:"숙제", d:"숙제는 꼭 필요할까?", q:"숙제는 정말 필요한 걸까요?",
+   hint:"복습 효과와 수면·여가 시간, 학원 숙제와의 겹침을 떠올려 보세요."},
+  {e:"👕", t:"교복", d:"교복과 사복, 어느 쪽이 좋을까?", q:"교복을 입는 것과 사복을 입는 것, 어느 쪽이 나을까요?",
+   hint:"아침 준비 시간, 비용, 개성 표현, 소속감 중 무엇이 가장 중요한지 골라 보세요."},
+  {e:"🤖", t:"AI와 숙제", d:"AI로 숙제하면 실력이 늘까, 줄까?", q:"AI의 도움을 받아 숙제를 하는 것은 괜찮을까요?",
+   hint:"힌트를 받는 것과 답을 통째로 베끼는 것의 차이를 생각해 보세요."},
+  {e:"😴", t:"등교 시간", d:"아침 1시간, 더 자는 게 좋을까?", q:"등교 시간을 지금보다 늦춰야 할까요?",
+   hint:"수면 시간과 수업 집중, 하교 시간과 학원 일정을 함께 따져 보세요."},
+  {e:"🎸", t:"동아리", d:"동아리 활동, 공부에 도움이 될까?", q:"동아리 활동은 공부에 도움이 될까요, 방해가 될까요?",
+   hint:"내가 동아리에서 얻은 것, 잃은 시간을 구체적으로 떠올려 보세요."},
+  {e:"📝", t:"시험 방식", d:"객관식 시험만으로 실력을 알 수 있을까?", q:"객관식 시험만으로 학생의 실력을 제대로 평가할 수 있을까요?",
+   hint:"찍어서 맞히는 경우와, 알아도 표현을 못 하는 경우를 생각해 보세요."},
+  {e:"🌍", t:"환경", d:"학교에서 일회용품을 없앨 수 있을까?", q:"학교에서 일회용품 사용을 완전히 없앨 수 있을까요?",
+   hint:"텀블러·개인 용기의 불편함과 쓰레기 감소 효과를 비교해 보세요."},
+  {e:"💰", t:"용돈", d:"용돈은 얼마가 적당할까?", q:"고등학생 용돈은 얼마가 적당할까요?",
+   hint:"교통비·간식비 같은 실제 지출과, 돈 관리 연습의 필요성을 생각해 보세요."},
+  {e:"🏃", t:"체육 시간", d:"체육 시간을 늘려야 할까?", q:"체육 시간을 지금보다 늘려야 할까요?",
+   hint:"체력과 집중력, 다른 과목 시간과의 균형을 생각해 보세요."},
+  {e:"🗣️", t:"말하기 평가", d:"말로 평가받으면 공정할까?", q:"시험 대신 말하기(구술)로 평가하는 것은 공정할까요?",
+   hint:"말을 잘하는 학생이 유리한지, 생각을 깊이 하는 학생이 유리한지 따져 보세요."}
+];
+
+var STEPS = [
+  {name:"질문", q:"먼저, 궁금한 점을 한 문장으로 물어보세요.",
+   sub:"좋은 말하기는 좋은 질문에서 시작해요. 주제를 보고 떠오르는 궁금증을 적어 보세요.",
+   starters:["왜 ~일까요?","정말 ~해야 할까요?","만약 ~라면 어떻게 될까요?"],
+   check:function(s){return /[?？]|까요|일까|할까/.test(s)?"질문 형태로 잘 만들었어요. 이 질문이 말하기 전체의 방향을 잡아 줘요.":"물음표(?)로 끝나는 질문 형태로 바꾸면 방향이 더 또렷해져요."}},
+  {name:"주장", q:"이제 내 생각을 한 문장으로 말해 보세요.",
+   sub:"찬성이든 반대든, 중간이든 괜찮아요. 내 입장을 분명히 정하는 게 중요해요.",
+   starters:["내 생각에는 ~해야 한다.","나는 ~라고 생각한다.","~하는 것이 더 낫다고 본다."],
+   check:function(s){return /생각|본다|해야|낫다|찬성|반대/.test(s)?"입장이 분명하게 드러났어요. 듣는 사람이 바로 따라올 수 있어요.":"“나는 ~라고 생각한다”처럼 내 입장을 드러내는 표현을 넣으면 더 분명해져요."}},
+  {name:"근거", q:"왜 그렇게 생각하나요? 이유나 예를 들어 보세요.",
+   sub:"내 경험, 본 장면, 숫자 중 하나만 있어도 설득력이 확 올라가요.",
+   starters:["왜냐하면 ~이기 때문이다.","예를 들어 ~한 적이 있다.","실제로 ~라는 경우가 많다."],
+   check:function(s){return /왜냐하면|예를 들어|실제|때문/.test(s)?"근거를 잇는 표현을 잘 썼어요. 주장이 훨씬 믿음직해져요.":"“왜냐하면”, “예를 들어” 같은 연결 표현을 넣으면 근거임이 분명해져요."}},
+  {name:"반론", q:"반대 의견도 한 번 받아쳐 보세요.",
+   sub:"“물론 ~이지만, 그래도 ~” 구조면 충분해요. 반론을 인정하면 오히려 강해져요.",
+   starters:["물론 ~라는 의견도 있지만, 그래도 ~","~라고 걱정할 수 있지만, ~","반대로 생각하면 ~"],
+   check:function(s){return /하지만|그래도|물론|반대|걱정/.test(s)?"반론을 인정하고 답했어요. 균형 잡힌 말하기예요.":"“물론 ~이지만”으로 상대 의견을 먼저 인정해 보세요."}},
+  {name:"표현", q:"마지막으로, 하고 싶은 말을 한 문장으로 정리해 보세요.",
+   sub:"처음 질문에 답하는 느낌으로 마무리하면 완성도가 높아져요.",
+   starters:["그래서 나는 ~라고 말하고 싶다.","결국 중요한 것은 ~이다.","~부터 시작해 보면 좋겠다."],
+   check:function(s){return /그래서|결국|말하고 싶|중요/.test(s)?"마무리가 또렷해요. 듣는 사람 머릿속에 한 문장이 남아요.":"“그래서”, “결국”으로 시작하면 마무리가 분명해져요."}}
+];
+
+var state = {topic:null, step:0, answers:[], score:0};
+var $ = function(id){return document.getElementById(id)};
+
+function renderTopics(){
+  var box = $("topics"); box.innerHTML = "";
+  TOPICS.forEach(function(tp,i){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "topic" + (state.topic===tp ? " picked" : "");
+    b.innerHTML = '<span class="emoji">'+tp.e+'</span><b>'+tp.t+'</b><small>'+tp.d+'</small>';
+    b.onclick = function(){ start(tp); };
+    box.appendChild(b);
+  });
+}
+
+function start(tp){
+  showPanel('student');
+  state.topic = tp; state.step = 0; state.answers = []; state.score = 0;
+  renderTopics();
+  $("emptyNote").hidden = true;
+  $("trainBody").hidden = false;
+  $("resultSection").classList.remove("show");
+  $("nowTopic").textContent = tp.e + " " + tp.t + " — " + tp.q;
+  showStep();
+  $("trainSection").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function showStep(){
+  var st = STEPS[state.step];
+  $("scoreBox").textContent = "⭐ " + state.score + "점";
+  $("progressBar").style.width = (state.step / STEPS.length * 100) + "%";
+  var dots = $("stepDots"); dots.innerHTML = "";
+  STEPS.forEach(function(s,i){
+    var sp = document.createElement("span");
+    sp.textContent = (i+1) + " " + s.name;
+    sp.className = i===state.step ? "on" : (i<state.step ? "done" : "");
+    dots.appendChild(sp);
+  });
+  $("stepQ").textContent = (state.step+1) + "단계 · " + st.name + " — " + st.q;
+  $("stepSub").textContent = st.sub;
+  $("answer").value = state.answers[state.step] || "";
+  $("hintBox").classList.remove("show");
+  $("hintBox").textContent = "💡 " + state.topic.hint;
+  var sb = $("starters"); sb.innerHTML = "";
+  st.starters.forEach(function(s){
+    var c = document.createElement("button");
+    c.type = "button"; c.className = "chip"; c.textContent = s;
+    c.onclick = function(){
+      var ta = $("answer");
+      ta.value = (ta.value.trim() ? ta.value.trim() + " " : "") + s.replace("~","___");
+      ta.focus();
+    };
+    sb.appendChild(c);
+  });
+  $("nextBtn").textContent = state.step === STEPS.length-1 ? "완성하기 🎉" : "다음 단계 →";
+  $("answer").focus();
+}
+
+function advance(skipped){
+  var val = skipped ? "" : $("answer").value.trim();
+  state.answers[state.step] = val;
+  if (val.length >= 4) state.score += 20;
+  else if (val.length > 0) state.score += 10;
+  if (state.step < STEPS.length-1){ state.step++; showStep(); }
+  else finish();
+}
+
+function finish(){
+  $("progressBar").style.width = "100%";
+  $("scoreBox").textContent = "⭐ " + state.score + "점";
+  var filled = state.answers.filter(function(a){return a && a.trim()}).length;
+  var starCount = filled; // 0~5
+  $("stars").textContent = "★★★★★".slice(0,starCount) + "☆☆☆☆☆".slice(0,5-starCount);
+  $("stars").style.color = "var(--sun)";
+  var html = state.answers.map(function(a,i){
+    return a && a.trim() ? escapeHtml(a.trim())
+      : '<span class="miss">('+STEPS[i].name+' 단계는 건너뛰었어요)</span>';
+  }).join(" ");
+  $("speechBox").innerHTML = html;
+  var fb = $("feedbackList"); fb.innerHTML = "";
+  STEPS.forEach(function(st,i){
+    var a = (state.answers[i]||"").trim();
+    var li = document.createElement("li");
+    li.innerHTML = "<b>" + (i+1) + "단계 " + st.name + "</b> — " +
+      (a ? escapeHtml(st.check(a)) : "건너뛴 단계예요. 다음엔 문장 시작 도우미를 눌러 한 문장만 써 보세요.");
+    fb.appendChild(li);
+  });
+  $("feedbackList").hidden = true;
+  $("feedbackBtn").textContent = "🔍 자세히 피드백 보기";
+  $("copyMsg").textContent = "";
+  stopTimer();
+  resetPairCard();
+  $("resultSection").classList.add("show");
+  $("resultSection").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function escapeHtml(s){
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+$("nextBtn").onclick = function(){ advance(false); };
+$("skipBtn").onclick = function(){ advance(true); };
+$("hintBtn").onclick = function(){ $("hintBox").classList.toggle("show"); };
+$("randomBtn").onclick = function(){
+  start(TOPICS[Math.floor(Math.random()*TOPICS.length)]);
+};
+$("againBtn").onclick = function(){
+  var tp;
+  do { tp = TOPICS[Math.floor(Math.random()*TOPICS.length)]; } while (tp===state.topic);
+  start(tp);
+};
+$("feedbackBtn").onclick = function(){
+  var fb = $("feedbackList");
+  fb.hidden = !fb.hidden;
+  this.textContent = fb.hidden ? "🔍 자세히 피드백 보기" : "🔍 피드백 접기";
+};
+$("copyBtn").onclick = function(){
+  var text = state.answers.filter(function(a){return a && a.trim()}).join(" ");
+  function done(){ $("copyMsg").textContent = "복사됐어요! 숙제나 발표 원고에 붙여넣어 보세요."; }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta);
+    ta.select(); try{ document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(ta); done();
+  }
+};
+$("listenBtn").onclick = function(){
+  var text = state.answers.filter(function(a){return a && a.trim()}).join(" ");
+  if (!("speechSynthesis" in window) || !text) return;
+  speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = "ko-KR"; u.rate = 0.95;
+  speechSynthesis.speak(u);
+};
+
+/* 1분 타이머 */
+var timerId = null, remain = 60;
+function drawClock(){
+  var m = Math.floor(remain/60), s = remain%60;
+  $("clock").textContent = m + ":" + (s<10?"0":"") + s;
+}
+function stopTimer(){
+  if (timerId){ clearInterval(timerId); timerId = null; }
+  remain = 60; drawClock();
+  $("timerBtn").textContent = "▶ 1분 타이머 시작";
+}
+$("timerBtn").onclick = function(){
+  if (timerId){ stopTimer(); return; }
+  remain = 60; drawClock();
+  this.textContent = "⏹ 타이머 멈추기";
+  timerId = setInterval(function(){
+    remain--;
+    if (remain <= 0){
+      remain = 0; drawClock();
+      clearInterval(timerId); timerId = null;
+      $("timerBtn").textContent = "▶ 다시 1분 재기";
+      $("clock").textContent = "끝!";
+      return;
+    }
+    drawClock();
+  }, 1000);
+};
+
+/* 짝 질문 카드 */
+var pairBtns = Array.prototype.slice.call(document.querySelectorAll(".pair-q"));
+function clearPairButtons(){
+  pairBtns.forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+}
+function resetPairCard(){
+  clearPairButtons();
+  $("pairWord").value = "";
+  $("pairBlank").classList.remove("done");
+  $("pairDone").hidden = true;
+  $("pairDone").textContent = "";
+}
+pairBtns.forEach(function(btn){
+  btn.onclick = function(){
+    var was = btn.getAttribute("aria-pressed") === "true";
+    clearPairButtons();
+    $("pairBlank").classList.remove("done");
+    $("pairDone").hidden = true;
+    if (!was) btn.setAttribute("aria-pressed","true");
+  };
+});
+$("pairWord").addEventListener("input", function(){
+  var word = this.value.replace(/\s+/g, "");
+  if (word !== this.value) this.value = word;
+  clearPairButtons();
+  if (word){
+    $("pairBlank").classList.add("done");
+    $("pairDone").textContent = "✓ “" + word + "라고 했는데, 그건 어떻게 알아?”";
+    $("pairDone").hidden = false;
+  } else {
+    $("pairBlank").classList.remove("done");
+    $("pairDone").hidden = true;
+    $("pairDone").textContent = "";
+  }
+});
+
+/* 음성 입력 (지원 브라우저에서만) */
+var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (SR){
+  var mic = $("micBtn"); mic.hidden = false;
+  var rec = null, listening = false;
+  mic.onclick = function(){
+    if (listening && rec){ rec.stop(); return; }
+    rec = new SR(); rec.lang = "ko-KR"; rec.interimResults = false;
+    rec.onresult = function(ev){
+      var t = ev.results[0][0].transcript;
+      var ta = $("answer");
+      ta.value = (ta.value.trim() ? ta.value.trim() + " " : "") + t;
+    };
+    rec.onend = function(){ listening = false; mic.classList.remove("mic-on"); mic.textContent = "🎙️ 말로 입력"; };
+    rec.onerror = rec.onend;
+    listening = true; mic.classList.add("mic-on"); mic.textContent = "🔴 듣는 중… 눌러서 멈추기";
+    rec.start();
+  };
+}
+
+
+/* 학생 연습 / 선생님 안내 탭 */
+function showPanel(which){
+  var stu = which === 'student';
+  $("studentPanel").hidden = !stu;
+  $("teacherPanel").hidden = stu;
+  $("tabStudent").setAttribute("aria-selected", stu ? "true" : "false");
+  $("tabTeacher").setAttribute("aria-selected", stu ? "false" : "true");
+}
+$("tabStudent").onclick = function(){ showPanel('student'); };
+$("tabTeacher").onclick = function(){ showPanel('teacher'); };
+$("teacherHeroBtn").onclick = function(){
+  showPanel('teacher');
+  $("teacherPanel").scrollIntoView({behavior:"smooth", block:"start"});
+};
+$("backStudentBtn").onclick = function(){
+  showPanel('student');
+  $("pick").scrollIntoView({behavior:"smooth", block:"start"});
+};
+
+/* 복사 도우미 (서버 전송·저장 없음) */
+function copyText(text, done){
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text, done); });
+  } else fallbackCopy(text, done);
+}
+function fallbackCopy(text, done){
+  var ta = document.createElement("textarea");
+  ta.value = text; document.body.appendChild(ta);
+  ta.select(); try{ document.execCommand("copy"); }catch(e){}
+  document.body.removeChild(ta); done();
+}
+
+/* 선생님께 제출용 양식 */
+function buildSubmission(){
+  var lines = ["[구술 수행평가 제출]"];
+  var cls = $("stuClass").value.trim(), nm = $("stuName").value.trim();
+  if (cls || nm) lines.push("반·번호: " + cls + (nm ? "   이름: " + nm : ""));
+  if (state.topic) lines.push("주제: " + state.topic.t + " — " + state.topic.q);
+  STEPS.forEach(function(st,i){
+    lines.push((i+1) + " " + st.name + ": " + ((state.answers[i]||"").trim() || "(건너뜀)"));
+  });
+  var full = state.answers.filter(function(a){return a && a.trim()}).join(" ");
+  lines.push("완성 문장(1분 말하기): " + full);
+  return lines.join("\n");
+}
+$("submitCopyBtn").onclick = function(){
+  copyText(buildSubmission(), function(){
+    $("submitMsg").textContent = "제출용 양식이 복사됐어요! 선생님이 안내한 제출처에 붙여넣어 제출하세요.";
+  });
+};
+$("downloadBtn").onclick = function(){
+  var blob = new Blob([buildSubmission()], {type:"text/plain;charset=utf-8"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "구술-수행평가-제출.txt";
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+  $("submitMsg").textContent = "제출 파일이 내려받아졌어요. 선생님이 안내한 제출처에 올려 주세요.";
+};
+
+/* 선생님 양식 복사 */
+Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function(btn){
+  btn.onclick = function(){
+    var el = $(btn.getAttribute("data-copy"));
+    if (!el) return;
+    copyText(el.textContent.trim(), function(){
+      $("tplMsg").textContent = "복사됐어요! 공지문이나 인쇄 양식에 붙여넣어 쓰세요.";
+    });
+  };
+});
+
+renderTopics();
+drawClock();
+</script>
+</body>
+</html>
