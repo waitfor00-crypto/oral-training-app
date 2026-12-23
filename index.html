@@ -106,7 +106,6 @@ textarea:focus{outline:none;border-color:var(--teal)}
 .train-actions .spacer{flex:1}
 .link-btn{background:none;border:none;color:var(--sub);font-weight:700;text-decoration:underline;
   padding:10px 6px;font-size:.95rem}
-.mic-on{background:var(--coral)!important;color:#fff!important;border-color:var(--coral)!important}
 .empty-note{color:var(--sub);text-align:center;padding:26px 10px;font-size:1.02rem}
 
 /* result */
@@ -297,7 +296,6 @@ footer{margin-top:52px;color:var(--sub);font-size:.92rem;text-align:center;line-
         <p class="hint" id="hintBox"></p>
         <div class="train-actions">
           <button class="btn ghost small" id="hintBtn" type="button">💡 힌트 보기</button>
-          <button class="btn ghost small" id="micBtn" type="button" hidden>🎙️ 말로 입력</button>
           <span class="spacer"></span>
           <button class="link-btn" id="skipBtn" type="button">이 단계 건너뛰기</button>
           <button class="btn" id="nextBtn" type="button">다음 단계 →</button>
@@ -365,7 +363,7 @@ footer{margin-top:52px;color:var(--sub);font-size:.92rem;text-align:center;line-
     <h2>🍎 선생님 안내 — 수업에서 바로 쓰는 구술평가</h2>
     <p class="lead">책 『말로 생각하는 학생』의 5단계(질문 → 주장 → 근거 → 반론 → 표현)를 그대로 수업에 옮긴 안내예요.
     학생 답변은 앱 서버에 모이지 않아요. 학생이 완성 문장을 <b>복사해서 선생님이 지정한 곳에 제출</b>하는 방식이라,
-    개인정보 수집 없이 동시 제출 수행평가까지 운영할 수 있어요.</p>
+    앱이 학생 정보를 모으지 않아도 동시 제출 수행평가를 운영할 수 있어요.</p>
 
     <div class="note-box">
       <b>운영 원칙 세 가지</b><br>
@@ -378,7 +376,7 @@ footer{margin-top:52px;color:var(--sub);font-size:.92rem;text-align:center;line-
     <p class="lead">처음 한 차시는 연습으로, 두 번째 차시부터 수행평가로 쓰면 학생 부담이 확 줄어요.</p>
     <ol class="timeline">
       <li><span class="min">0–5분</span><div><b>도입 — 오늘의 주제 공개</b>
-        <p>주제와 채점 기준(5단계 루브릭)을 먼저 보여 주세요. 기준을 아는 학생이 더 잘 말해요.</p></div></li>
+        <p>주제와 채점 기준(네 항목 루브릭)을 먼저 보여 주세요. 기준을 아는 학생이 더 잘 말해요.</p></div></li>
       <li><span class="min">5–12분</span><div><b>질문·주장 만들기</b>
         <p>앱에서 주제를 고르고 1·2단계를 각자 한 문장씩 써요. 문장 시작 도우미 사용을 허용하세요.</p></div></li>
       <li><span class="min">12–22분</span><div><b>근거·반론 붙이기</b>
@@ -397,7 +395,7 @@ footer{margin-top:52px;color:var(--sub);font-size:.92rem;text-align:center;line-
         <li><b>선택형 공개</b> — 주제 3개 중 1개 선택. 흥미와 공정성을 함께 잡아요.</li></ul></div>
       <div class="t-card"><h3>기기·녹음이 어려울 때</h3><ul>
         <li>기기가 없으면 같은 5단계 종이 양식으로 받아요(아래 제출 양식 복사해 인쇄).</li>
-        <li>녹음 평가는 사전 동의 안내 후 진행하고, 파일은 학교 지침대로 보관·삭제하세요.</li>
+        <li>녹음이 꼭 필요한지, 어떤 근거로 녹음하는지 학교 개인정보 담당자와 먼저 확인하세요. 파일은 학교 지침대로 보관·삭제하세요.</li>
         <li>말하기가 어려운 학생은 쓴 문장 제출 + 짧은 질의응답으로 대체할 수 있어요.</li></ul></div>
     </div>
 
@@ -419,26 +417,25 @@ footer{margin-top:52px;color:var(--sub);font-size:.92rem;text-align:center;line-
     </div>
 
     <h2 style="margin-top:36px">3. 공통 루브릭 (20점)</h2>
-    <p class="lead">다섯 단계 각 4점. 교과가 달라도 뼈대는 같고, 아래 교과별 포인트만 바꿔 쓰세요.</p>
+    <p class="lead">연습은 다섯 단계로 하고, 채점은 네 항목에 각 5점으로 해요. 주장과 근거는 서로 잘 이어지는지 함께 보려고 한 항목으로 묶었어요.
+    책 『말로 생각하는 학생』 부록 A와 같은 기준이에요.</p>
     <div class="rubric">
-      <div class="rubric-row"><div class="crit">1 질문<br>4점</div><div class="desc">
-        <b>4</b> 주제의 핵심을 찌르는 자기 질문이다 · <b>3</b> 주제와 관련된 질문이다 ·
-        <b>2</b> 질문 형태이나 주제와 거리가 있다 · <b>1</b> 질문이 없거나 주제 반복이다</div></div>
-      <div class="rubric-row"><div class="crit">2 주장<br>4점</div><div class="desc">
-        <b>4</b> 입장이 한 문장으로 분명하다 · <b>3</b> 입장이 드러나나 다소 흐리다 ·
-        <b>2</b> 양쪽을 오가며 결론이 없다 · <b>1</b> 주장이 없다</div></div>
-      <div class="rubric-row"><div class="crit">3 근거<br>4점</div><div class="desc">
-        <b>4</b> 교과 자료·경험·수치 등 구체적 근거가 주장을 받친다 · <b>3</b> 근거가 있으나 일반적이다 ·
-        <b>2</b> 근거가 주장과 연결되지 않는다 · <b>1</b> 근거가 없다</div></div>
-      <div class="rubric-row"><div class="crit">4 반론<br>4점</div><div class="desc">
-        <b>4</b> 반대 의견을 인정하고 근거로 답한다 · <b>3</b> 반대 의견을 언급한다 ·
-        <b>2</b> 반론을 왜곡하거나 무시한다 · <b>1</b> 반론이 없다</div></div>
-      <div class="rubric-row"><div class="crit">5 표현<br>4점</div><div class="desc">
-        <b>4</b> 처음 질문에 답하며 또렷하게 마무리하고 1분 안에 전달된다 ·
-        <b>3</b> 마무리가 있으나 다소 길거나 흐리다 · <b>2</b> 나열로 끝나 결론이 약하다 ·
-        <b>1</b> 마무리가 없다</div></div>
+      <div class="rubric-row"><div class="crit">1 질문·문제 포착<br>5점</div><div class="desc">
+        <b>4~5</b> 쟁점과 판단 기준을 함께 짚는다 · <b>2~3</b> 주제는 짚었으나 범위가 막연하다 ·
+        <b>0~1</b> 문제를 파악하기 어렵다</div></div>
+      <div class="rubric-row"><div class="crit">2 주장·근거<br>5점</div><div class="desc">
+        <b>4~5</b> 자료를 정확히 짚고 판단과 연결한다 · <b>2~3</b> 자료는 있으나 연결이 약하다 ·
+        <b>0~1</b> 근거가 없거나 주장과 무관하다</div></div>
+      <div class="rubric-row"><div class="crit">3 반론·상호작용<br>5점</div><div class="desc">
+        <b>4~5</b> 다른 관점을 정확히 짚고 근거로 답한다 · <b>2~3</b> 다른 관점을 언급하는 데 그친다 ·
+        <b>0~1</b> 다른 관점을 다루지 못한다</div></div>
+      <div class="rubric-row"><div class="crit">4 표현·전달<br>5점</div><div class="desc">
+        <b>4~5</b> 내용의 관계가 분명하다 · <b>2~3</b> 일부 연결이 흐리다 ·
+        <b>0~1</b> 전체 뜻을 따라가기 어렵다</div></div>
     </div>
-    <p style="color:var(--sub)">채점 팁: 단계마다 4→1 순으로 훑으면 한 명당 1분 안팎이면 충분해요.
+    <p><b>종합 수준</b> — 상 16~20점 · 중 9~15점 · 하 0~8점.
+    주장·근거가 1점 이하이면 합계는 그대로 두고 종합 수준만 하로 적어요.</p>
+    <p style="color:var(--sub)">발음·방언·말의 속도·시선은 점수에 넣지 않아요. 학생 연습 화면의 별점도 점수로 바꾸지 마세요.<br>
     피드백은 코드로 짧게 — <b>Q</b> 질문을 더 뾰족하게, <b>E</b> 근거를 구체적으로, <b>R</b> 반론에 답하기,
     <b>P</b> 마무리 한 문장 — 처럼 표시하면 학생이 다음 차시에 바로 고칠 수 있어요.</p>
 
@@ -493,22 +490,22 @@ footer{margin-top:52px;color:var(--sub);font-size:.92rem;text-align:center;line-
     <h2 style="margin-top:36px">5. 채점 예시 — 같은 주제, 세 수준</h2>
     <p class="lead">주제: "수업 시간에 스마트폰을 자유롭게 써도 될까요?" 채점 전에 이 세 답안으로 눈높이를 맞추면 학급 간 편차가 줄어요.</p>
     <div class="t-grid">
-      <div class="t-card example"><h3>상 · 18점</h3>
+      <div class="t-card example"><h3>상 · 16점</h3>
         <q>왜 스마트폰을 무조건 금지해야 할까요? 나는 수업 목적일 때만 허용해야 한다고 생각한다.
         예를 들어 과학 시간에 실험 영상을 바로 찾아보면 이해가 빨라진다.
         물론 딴짓 걱정이 있지만, 사용 시간을 정하면 막을 수 있다.
         결국 중요한 것은 금지가 아니라 사용 규칙이다.</q>
-        <div class="score-chips"><span>질문 4</span><span>주장 4</span><span>근거 3</span><span>반론 3</span><span>표현 4</span></div>
-        <p style="color:var(--sub);margin:0">피드백: 구조 완성. 근거에 실제 수업 사례나 수치를 붙이면 만점.</p></div>
-      <div class="t-card example"><h3>중 · 13점</h3>
+        <div class="score-chips"><span>질문·문제 포착 4</span><span>주장·근거 4</span><span>반론·상호작용 3</span><span>표현·전달 5</span></div>
+        <p style="color:var(--sub);margin:0">피드백: 딴짓 걱정에 답했지만 근거가 짧아 반론은 3점이에요. 사용 시간을 정했을 때 딴짓이 줄어든 사례를 붙여 보자.</p></div>
+      <div class="t-card example"><h3>중 · 9점</h3>
         <q>스마트폰을 써도 될까요? 나는 써도 된다고 생각한다. 왜냐하면 모르는 것을 바로 찾을 수 있기 때문이다.
         그래서 스마트폰은 필요하다고 말하고 싶다.</q>
-        <div class="score-chips"><span>질문 3</span><span>주장 3</span><span>근거 3</span><span>반론 1</span><span>표현 3</span></div>
-        <p style="color:var(--sub);margin:0">피드백: <b>R</b> — "물론 ~이지만"으로 딴짓 걱정에 답해 보자.</p></div>
-      <div class="t-card example"><h3>하 · 8점</h3>
+        <div class="score-chips"><span>질문·문제 포착 3</span><span>주장·근거 3</span><span>반론·상호작용 0</span><span>표현·전달 3</span></div>
+        <p style="color:var(--sub);margin:0">피드백: <b>R</b> — 다른 의견을 다루지 않아 반론은 0점이에요. "물론 ~이지만"으로 딴짓 걱정에 답해 보자.</p></div>
+      <div class="t-card example"><h3>하 · 4점</h3>
         <q>스마트폰은 재미있다. 게임도 하고 영상도 본다. 나는 스마트폰이 좋다.</q>
-        <div class="score-chips"><span>질문 1</span><span>주장 2</span><span>근거 2</span><span>반론 1</span><span>표현 2</span></div>
-        <p style="color:var(--sub);margin:0">피드백: <b>Q·E</b> — 질문 한 문장과 "왜냐하면" 근거부터 다시 써 보자.</p></div>
+        <div class="score-chips"><span>질문·문제 포착 1</span><span>주장·근거 1</span><span>반론·상호작용 0</span><span>표현·전달 2</span></div>
+        <p style="color:var(--sub);margin:0">피드백: <b>Q·E</b> — 좋아하는 까닭만 있고, 수업 시간에 써도 되는 근거가 없어요. 질문 한 문장과 "왜냐하면" 근거부터 다시 써 보자.</p></div>
     </div>
 
     <h2 style="margin-top:36px">6. 바로 복사해 쓰는 양식</h2>
@@ -526,18 +523,32 @@ footer{margin-top:52px;color:var(--sub);font-size:.92rem;text-align:center;line-
       <button class="btn ghost small" type="button" data-copy="tplSubmit">📋 제출 양식 복사하기</button>
     </div>
     <div class="t-card" style="margin-bottom:14px">
-      <h3>녹음 동의 안내문 (수업 공지용)</h3>
-      <pre class="tpl" id="tplConsent">[구술평가 녹음 안내]
-말하기 수행평가의 채점과 피드백을 위해 학생의 발표를 녹음할 수 있습니다.
-녹음 파일은 채점 목적으로만 사용하고, 채점이 끝나면 학교 지침에 따라 삭제합니다.
-녹음을 원하지 않으면 선생님께 알려 주세요. 대면 평가로 대체할 수 있습니다.</pre>
-      <button class="btn ghost small" type="button" data-copy="tplConsent">📋 안내문 복사하기</button>
+      <h3>녹음 동의서 예시 (학교 기준에 맞춰 고쳐 쓰기)</h3>
+      <p style="color:var(--sub);margin:0 0 8px">학교가 동의를 받아 녹음할 때 쓰는 예시예요. ○ 표시는 학교의 확정된 내용으로 채우고,
+      나눠 주기 전에 학교 개인정보 담당자의 확인을 받으세요. 만 14세 미만 학생은 법정대리인의 동의가 필요해요.</p>
+      <pre class="tpl" id="tplConsent">[구술평가 음성 수집·이용 동의서]
+○○고등학교는 ○○ 과목 구술평가의 답변을 녹음하려고 합니다.
+
+1. 목적: 채점, 학생 피드백, 이의 신청 때 판단 근거 확인
+2. 수집 항목: 학생 본인의 음성 답변 파일, 관리번호
+3. 보유·이용 기간: ○년 ○월 ○일 ~ ○년 ○월 ○일
+4. 보관 장소와 접근 권한: 학교의 ○○, ○○ 담당자
+5. 파기: 정한 기간이 끝나면 학교의 파기 절차를 따릅니다.
+6. 동의를 거부할 권리: 동의하지 않아도 됩니다. 거부하면 같은 기준으로 교사 앞에서 답변하며, 점수상 불이익은 없습니다.
+
+녹음을 수업에서 재생하거나 다른 사람에게 제공하는 일은 이 동의에 포함되지 않습니다.
+
+□ 동의합니다     □ 동의하지 않습니다
+날짜:            학생 이름:            (서명)
+문의: ○○ 담당 교사</pre>
+      <button class="btn ghost small" type="button" data-copy="tplConsent">📋 동의서 복사하기</button>
     </div>
     <p id="tplMsg" role="status" style="color:var(--teal-dark);font-weight:700"></p>
 
     <div class="note-box">
       <b>개인정보, 이렇게 지켜요</b><br>
       이 앱은 가입·로그인이 없고 학생 답변과 이름을 서버로 보내거나 저장하지 않아요.
+      마이크를 쓰거나 목소리를 녹음하는 기능도 없어요.
       제출은 학생이 복사해 학교가 정한 제출처에 붙여넣는 방식이라, 개인정보 관리는 학교의 기존
       과제 제출 절차를 그대로 따릅니다. 자세한 원리와 수업 사례는 책 『말로 생각하는 학생』에 담겨 있어요.
     </div>
@@ -834,27 +845,6 @@ $("pairWord").addEventListener("input", function(){
     $("pairDone").textContent = "";
   }
 });
-
-/* 음성 입력 (지원 브라우저에서만) */
-var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-if (SR){
-  var mic = $("micBtn"); mic.hidden = false;
-  var rec = null, listening = false;
-  mic.onclick = function(){
-    if (listening && rec){ rec.stop(); return; }
-    rec = new SR(); rec.lang = "ko-KR"; rec.interimResults = false;
-    rec.onresult = function(ev){
-      var t = ev.results[0][0].transcript;
-      var ta = $("answer");
-      ta.value = (ta.value.trim() ? ta.value.trim() + " " : "") + t;
-    };
-    rec.onend = function(){ listening = false; mic.classList.remove("mic-on"); mic.textContent = "🎙️ 말로 입력"; };
-    rec.onerror = rec.onend;
-    listening = true; mic.classList.add("mic-on"); mic.textContent = "🔴 듣는 중… 눌러서 멈추기";
-    rec.start();
-  };
-}
-
 
 /* 학생 연습 / 선생님 안내 탭 */
 function showPanel(which){
